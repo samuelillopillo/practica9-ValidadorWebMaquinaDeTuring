@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Máquina de Turing Determinista</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="encabezado">
+        <div>
+            <h1>Simulador de Máquina de Turing</h1>
+            <p class="subtitulo">Una cinta • Determinista • Entrada por descripción formal (.txt)</p>
+        </div>
+        <div id="tituloMaquina" class="badge-titulo">Sin máquina cargada</div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Panel izquierdo: Carga de archivo y formalización -->
+        <section class="panel panel-config">
+            <h2>1. Cargar Máquina (.txt)</h2>
+
+            <div class="grupo-archivo">
+                <label for="archivoTxt" class="btn btn-primario">Subir archivo .txt</label>
+                <input type="file" id="archivoTxt" accept=".txt" hidden />
+            </div>
+
+            <textarea id="editorFormal" rows="13" spellcheck="false"
+                placeholder="Sube un archivo .txt o pega aquí la formalización..."></textarea>
+
+            <div class="acciones-editor">
+                <button id="btnValidar" class="btn btn-exito" type="button">
+                    Validar y Cargar MT
+                </button>
+            </div>
+
+            <div id="panelValidacion" class="alerta alerta-info">
+                Sube un archivo <strong>.txt</strong> con la descripción formal para comenzar.
+            </div>
+
+            <div id="resumenFormal" class="resumen-formal oculto">
+                <h3>Formalización Detectada</h3>
+                <ul>
+                    <li><strong>Q:</strong> <span id="infoQ"></span></li>
+                    <li><strong>Σ:</strong> <span id="infoSigma"></span></li>
+                    <li><strong>T:</strong> <span id="infoT"></span></li>
+                    <li><strong>q0:</strong> <span id="infoQ0"></span></li>
+                    <li><strong>B:</strong> <span id="infoB"></span></li>
+                    <li><strong>F:</strong> <span id="infoF"></span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Panel derecho: Simulación visual -->
+        <section class="panel panel-simulacion">
+            <h2>2. Ejecución en la Cinta</h2>
+
+            <div class="controles-entrada">
+                <div class="campo-cadena">
+                    <label for="inputCadena">Cadena de entrada (w ∈ Σ*):</label>
+                    <input type="text" id="inputCadena" placeholder="Ej. 1010" autocomplete="off" />
+                </div>
+                <button id="btnInicializar" class="btn btn-primario" type="button" disabled>
+                    Cargar en Cinta
+                </button>
+            </div>
+
+            <!-- Botonera de simulación -->
+            <div class="barra-controles">
+                <button id="btnPasoAnterior" class="btn btn-secundario" type="button" disabled>
+                    ◀ Paso anterior
+                </button>
+                <button id="btnPaso" class="btn btn-primario" type="button" disabled>
+                    Siguiente paso ▶
+                </button>
+                <button id="btnEjecutar" class="btn btn-exito" type="button" disabled>
+                    ▶▶ Ejecutar
+                </button>
+                <button id="btnPausar" class="btn btn-alerta" type="button" disabled>
+                    ❚❚ Pausar
+                </button>
+                <button id="btnReiniciar" class="btn btn-peligro" type="button" disabled>
+                    ↺ Reiniciar
+                </button>
+
+                <div class="control-velocidad">
+                    <label for="rangoVelocidad">Velocidad:</label>
+                    <input type="range" id="rangoVelocidad" min="100" max="1500" step="100" value="600" />
+                    <span id="textoVelocidad">600 ms</span>
+                </div>
+            </div>
+
+            <!-- Indicadores de estado en tiempo real -->
+            <div class="indicadores">
+                <div class="tarjeta-dato">
+                    <span class="etiqueta">Estado del Cabezal</span>
+                    <strong id="estadoActual">—</strong>
+                </div>
+                <div class="tarjeta-dato">
+                    <span class="etiqueta">Posición Cabezal</span>
+                    <strong id="posCabezal">—</strong>
+                </div>
+                <div class="tarjeta-dato">
+                    <span class="etiqueta">Paso Actual</span>
+                    <strong id="contadorPasos">0</strong>
+                </div>
+                <div class="tarjeta-dato">
+                    <span class="etiqueta">Estatus</span>
+                    <strong id="estatusEjecucion" class="estatus-neutro">En espera</strong>
+                </div>
+            </div>
+
+            <!-- Cinta gráfica -->
+            <div class="contenedor-cinta">
+                <div id="cintaVisual" class="cinta-visual">
+                    <p class="placeholder-cinta">Carga una máquina y una cadena para visualizar la cinta.</p>
+                </div>
+            </div>
+
+            <div id="reglaActivaBox" class="regla-activa">
+                Regla aplicada: <strong>Ninguna todavía</strong>
+            </div>
+
+            <!-- Sección inferior dividida: Historial estado por estado y Tabla de transiciones -->
+            <div class="grid-inferior">
+                <div class="subpanel">
+                    <h3>3. Procesamiento Estado por Estado</h3>
+                    <div id="historialPasos" class="historial-lista">
+                        <p class="texto-vacio">Aquí aparecerá cada estado y el contenido de la cinta paso a paso.</p>
+                    </div>
+                </div>
+
+                <div class="subpanel">
+                    <h3>4. Función de Transición (δ)</h3>
+                    <div class="tabla-wrapper">
+                        <table class="tabla-transiciones">
+                            <thead>
+                                <tr>
+                                    <th>Estado</th>
+                                    <th>Lee</th>
+                                    <th>Nuevo</th>
+                                    <th>Escribe</th>
+                                    <th>Dir</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTransiciones"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
