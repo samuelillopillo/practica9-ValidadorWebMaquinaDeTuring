@@ -59,8 +59,8 @@
 
             <div class="controles-entrada">
                 <div class="campo-cadena">
-                    <label for="inputCadena">Cadena de entrada (w ∈ Σ*):</label>
-                    <input type="text" id="inputCadena" placeholder="Ej. 1010" autocomplete="off" />
+                    <label for="inputCadena">Cadena de entrada:</label>
+                    <input type="text" id="inputCadena" autocomplete="off" />
                 </div>
                 <button id="btnInicializar" class="btn btn-primario" type="button" disabled>
                     Cargar en Cinta
@@ -84,12 +84,6 @@
                 <button id="btnReiniciar" class="btn btn-peligro" type="button" disabled>
                     ↺ Reiniciar
                 </button>
-
-                <div class="control-velocidad">
-                    <label for="rangoVelocidad">Velocidad:</label>
-                    <input type="range" id="rangoVelocidad" min="100" max="1500" step="100" value="600" />
-                    <span id="textoVelocidad">600 ms</span>
-                </div>
             </div>
 
             <!-- Indicadores de estado en tiempo real -->

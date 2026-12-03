@@ -21,8 +21,6 @@ const btnPaso = document.getElementById("btnPaso");
 const btnEjecutar = document.getElementById("btnEjecutar");
 const btnPausar = document.getElementById("btnPausar");
 const btnReiniciar = document.getElementById("btnReiniciar");
-const rangoVelocidad = document.getElementById("rangoVelocidad");
-const textoVelocidad = document.getElementById("textoVelocidad");
 
 const estadoActualEl = document.getElementById("estadoActual");
 const posCabezalEl = document.getElementById("posCabezal");
@@ -362,7 +360,7 @@ function iniciarAuto() {
   if (!maquina || indiceHistorial < 0) return;
   detenerAuto();
 
-  const velocidad = Number(rangoVelocidad.value);
+  const velocidad = 600;
   let pasosEjecutados = 0;
 
   temporizador = setInterval(() => {
@@ -597,13 +595,6 @@ btnPasoAnterior.addEventListener("click", retrocederUnPaso);
 btnEjecutar.addEventListener("click", iniciarAuto);
 btnPausar.addEventListener("click", detenerAuto);
 btnReiniciar.addEventListener("click", inicializarSimulacion);
-
-rangoVelocidad.addEventListener("input", () => {
-  textoVelocidad.textContent = `${rangoVelocidad.value} ms`;
-  if (temporizador !== null) {
-    iniciarAuto();
-  }
-});
 
 inputCadena.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && maquina) {
